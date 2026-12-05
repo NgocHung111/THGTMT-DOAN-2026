@@ -1,0 +1,5 @@
+<!-- Dan 3 dong nay vao android/app/src/main/AndroidManifest.xml,
+     NGAY TRUOC the <application ...> -->
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>

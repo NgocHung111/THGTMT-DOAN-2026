@@ -1,0 +1,6 @@
+# build outputs and local data
+pcapp
+pcapp_gui
+*.exe
+data.db
+__pycache__/
