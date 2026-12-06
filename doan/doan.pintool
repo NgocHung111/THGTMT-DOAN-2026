@@ -11,7 +11,7 @@
     <property object="PA06" propertyId="pin.name" value=""/>
     <property object="PC00" propertyId="pin.name" value=""/>
     <property object="PC01" propertyId="pin.name" value=""/>
-    <property object="PD04" propertyId="ABModule.selectedRequirement" value="gpio%T%SL_BOARD_ENABLE_DISPLAY%T%sl_board_control_config.h"/>
+    <property object="PD04" propertyId="ABModule.selectedRequirement" value="gpio%T%SL_BOARD_ENABLE_VCOM%T%sl_board_control_config.h"/>
     <property object="PD04" propertyId="pin.reserve" value="Reserved"/>
     <property object="PORTIO" propertyId="portio.gpio.enable.swv" value="Enabled"/>
     <property object="PORTIO" propertyId="portio.i2c0.enable.scl" value="Enabled"/>

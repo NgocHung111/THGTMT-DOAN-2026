@@ -18,7 +18,6 @@
 #include "app_assert.h"
 #include "app.h"
 #include "aht20.h"
-#include "lcd_app.h"
 #include "lsm6ds3.h"
 #include "sl_bluetooth.h"
 #include "sl_sleeptimer.h"
@@ -50,8 +49,6 @@ static bool aht20_measurement_pending;
 static bool temperature_valid;
 static bool humidity_valid;
 static bool lsm6ds3_temperature_valid;
-static bool lcd_initialized;
-static bool lcd_error;
 static bool uart_error;
 static int16_t temperature_centi_c = (int16_t)SENSOR_INVALID_TEMP;
 static uint16_t humidity_centi_percent = SENSOR_INVALID_HUMIDITY;
@@ -310,31 +307,6 @@ static void send_data_frame(void)
   send_frame(body);
 }
 
-static void update_lcd(void)
-{
-  lcd_app_data_t data;
-  bool update_succeeded;
-
-  if (!lcd_initialized) {
-    return;
-  }
-
-  data.aht20_valid = temperature_valid && humidity_valid;
-  data.temperature_centi_c = temperature_centi_c;
-  data.humidity_centi_percent = humidity_centi_percent;
-  data.lsm6ds3_valid = lsm6ds3_temperature_valid;
-  data.lsm6ds3_temperature_centi_c = lsm6ds3_temperature_centi_c;
-  data.sample_period_ms = sample_period_ms;
-  data.filter_mode = filter_mode;
-  data.uart_ok = !uart_error;
-  data.ble_active = advertising_active || bluetooth_connected;
-  update_succeeded = lcd_app_update(&data);
-  if (!update_succeeded && !lcd_error) {
-    send_frame("ERR,LCD");
-  }
-  lcd_error = !update_succeeded;
-}
-
 static void sample_imu(void)
 {
   lsm6ds3_sample_t sample;
@@ -405,7 +377,6 @@ static void finish_sensor_sample(void)
   data_sequence++;
   send_data_frame();
   refresh_advertising_data();
-  update_lcd();
 }
 
 static sl_status_t send_configuration(void)
@@ -464,7 +435,6 @@ static sl_status_t acknowledge_configuration(void)
 
   status = send_configuration();
   uart_error = (status != SL_STATUS_OK);
-  update_lcd();
   return status;
 }
 
@@ -535,7 +505,6 @@ static sl_status_t handle_uart_command(char *body)
     return uart_error ? SL_STATUS_TRANSMIT : SL_STATUS_OK;
   }
 
-  update_lcd();
   return acknowledge_configuration();
 }
 
@@ -549,7 +518,6 @@ SL_WEAK void app_init(void)
   aht20_ready = aht20_init();
   lsm6ds3_init_result = lsm6ds3_init(&lsm6ds3_who_am_i);
   lsm6ds3_ready = (lsm6ds3_init_result == LSM6DS3_INIT_OK);
-  lcd_initialized = lcd_app_init();
 
   if (!aht20_ready) {
     send_frame("ERR,AHT20");
@@ -569,18 +537,12 @@ SL_WEAK void app_init(void)
       send_frame("DBG,LSM6DS3,CONFIG");
     }
   }
-  if (!lcd_initialized) {
-    lcd_error = true;
-    send_frame("ERR,LCD");
-  }
 
   now = sl_sleeptimer_get_tick_count();
   last_aht20_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
   last_imu_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
   last_heartbeat_tick = now - sl_sleeptimer_ms_to_tick(
     APP_HEARTBEAT_PERIOD_MS);
-
-  update_lcd();
 }
 
 SL_WEAK void app_process_action(void)
@@ -591,7 +553,6 @@ SL_WEAK void app_process_action(void)
   uart_status = uart_protocol_process_action(handle_uart_command);
   if (uart_status != SL_STATUS_OK) {
     uart_error = true;
-    update_lcd();
   }
 
   now = sl_sleeptimer_get_tick_count();
@@ -647,13 +608,11 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
         sl_bt_legacy_advertiser_connectable);
       app_assert_status(status);
       advertising_active = true;
-      update_lcd();
       break;
 
     case sl_bt_evt_connection_opened_id:
       advertising_active = false;
       bluetooth_connected = true;
-      update_lcd();
       break;
 
     case sl_bt_evt_connection_closed_id:
@@ -664,7 +623,6 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
         sl_bt_legacy_advertiser_connectable);
       app_assert_status(status);
       advertising_active = true;
-      update_lcd();
       break;
 
     default:

@@ -451,21 +451,6 @@
 			<locationURI>STUDIO_SDK_LOC/platform/emlib/src/em_wdog.c</locationURI>
 		</link>
 		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/bmp_conf.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/bmp_conf.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/bpmfont.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/bpmfont.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/em_types.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/em_types.h</locationURI>
-		</link>
-		<link>
 			<name>simplicity_sdk_2024.6.2/protocol/bluetooth/api/sl_bt.xapi</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/protocol/bluetooth/api/sl_bt.xapi</locationURI>
@@ -686,21 +671,6 @@
 			<locationURI>STUDIO_SDK_LOC/hardware/driver/configuration_over_swo/src/sl_cos.c</locationURI>
 		</link>
 		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/inc/sl_memlcd.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/inc/sl_memlcd.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/src/sl_memlcd.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/src/sl_memlcd.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/src/sl_memlcd_display.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/src/sl_memlcd_display.c</locationURI>
-		</link>
-		<link>
 			<name>simplicity_sdk_2024.6.2/platform/CMSIS/Core/Include/cmsis_compiler.h</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/platform/CMSIS/Core/Include/cmsis_compiler.h</locationURI>
@@ -839,81 +809,6 @@
 			<name>simplicity_sdk_2024.6.2/platform/emdrv/spidrv/src/spidrv.c</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/platform/emdrv/spidrv/src/spidrv.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/dmd/dmd.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/dmd/dmd.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/fonts/glib_font_narrow_6x8.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/fonts/glib_font_narrow_6x8.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/fonts/glib_font_normal_8x8.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/fonts/glib_font_normal_8x8.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/fonts/glib_font_number_16x20.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/fonts/glib_font_number_16x20.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/bmp.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/bmp.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/bmp.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/bmp.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_bitmap.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_bitmap.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_circle.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_circle.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_color.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_color.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_line.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_line.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_polygon.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_polygon.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_rectangle.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_rectangle.c</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/glib/glib_string.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/glib/glib_string.c</locationURI>
 		</link>
 		<link>
 			<name>simplicity_sdk_2024.6.2/platform/radio/rail_lib/common/rail.h</name>
@@ -1626,21 +1521,6 @@
 			<locationURI>STUDIO_SDK_LOC/app/common/util/app_timer/bm/app_timer_types.h</locationURI>
 		</link>
 		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/inc/memlcd_usart/sl_memlcd_spi.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/inc/memlcd_usart/sl_memlcd_spi.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/src/ls013b7dh03/sl_memlcd_display.h</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/src/ls013b7dh03/sl_memlcd_display.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/hardware/driver/memlcd/src/memlcd_usart/sl_memlcd_spi.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/hardware/driver/memlcd/src/memlcd_usart/sl_memlcd_spi.c</locationURI>
-		</link>
-		<link>
 			<name>simplicity_sdk_2024.6.2/platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_acmp.h</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_acmp.h</locationURI>
@@ -1854,11 +1734,6 @@
 			<name>simplicity_sdk_2024.6.2/platform/emdrv/dmadrv/inc/s2_signals/dmadrv_signals.h</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/platform/emdrv/dmadrv/inc/s2_signals/dmadrv_signals.h</locationURI>
-		</link>
-		<link>
-			<name>simplicity_sdk_2024.6.2/platform/middleware/glib/dmd/display/dmd_memlcd.c</name>
-			<type>1</type>
-			<locationURI>STUDIO_SDK_LOC/platform/middleware/glib/dmd/display/dmd_memlcd.c</locationURI>
 		</link>
 		<link>
 			<name>simplicity_sdk_2024.6.2/platform/radio/rail_lib/autogen/librail_release/librail_efr32xg21_gcc_release.a</name>

@@ -2,9 +2,8 @@
 
 This project is based on the Silicon Labs Bluetooth SoC-Empty template. It
 reads AHT20 temperature/humidity over I2C and LSM6DS3 temperature/IMU data over
-SPI, displays the measurements and configuration on the WSTK memory LCD, sends
-checksummed measurement/configuration frames over VCOM, and advertises as
-`TH-1`.
+SPI, sends checksummed measurement/configuration frames over VCOM, and
+advertises as `TH-1`.
 
 > Note: this example expects a specific Gecko Bootloader to be present on your device. For details see the Troubleshooting section.
 
@@ -17,12 +16,11 @@ and PB00 (SCL), at 100 kHz. The AHT20 uses 7-bit address `0x38`.
 
 The active project configuration maps the LSM6DS3 SPI bus to USART2 in mode 3:
 PC00 (MOSI/TX), PC01 (MISO/RX), PC02 (SCLK), and PD02 (CS, active low,
-software controlled). The BRD4180B memory LCD uses PC00 (MOSI/TX), PC02
-(SCLK), PC03 (CS), and PA00 (EXTCOMIN). The LCD and LSM6DS3 share USART2,
-MOSI, and SCLK, but use separate chip-select pins. The application restores
-the sensor SPI mode/routing after each LCD update. Verify these configured pins
-against the actual sensor wiring before programming a board. Both sensors use
-3.3 V and share ground. The AHT20 CRC-8 is checked on every completed sample.
+software controlled). The WSTK memory LCD is disabled so USART2, PC00, PC01,
+and PC02 remain dedicated to LSM6DS3 in SPI mode 3 without bus contention.
+Verify these configured pins against the actual sensor wiring before
+programming a board. Both sensors use 3.3 V and share ground. The AHT20 CRC-8
+is checked on every completed sample.
 
 The project manifest currently targets Simplicity SDK 2024.6.2. Open the
 project's `.slcp` file in Simplicity Studio and regenerate the project after
@@ -62,9 +60,7 @@ Additional application logic has to be implemented in the `app_init()` and `app_
 
 ## Sensor Beacon Features
 
-* Samples both sensors at a configurable default period of 1000 ms. The LCD
-  shows AHT20 temperature/humidity, LSM6DS3 die temperature, sample period,
-  filter mode, and UART/BLE state.
+* Samples both sensors at a configurable default period of 1000 ms.
 * Supports `none`, 3-sample moving-average, and 3-sample median filtering.
 * Sends `$DATA,dev,seq,t1,h1,t2,nan,period_ms` frames over VCOM. Frames use
   `$BODY*CS\n`, where `CS` is the two-digit XOR of the body bytes. `nan` marks
@@ -76,7 +72,7 @@ Additional application logic has to be implemented in the `app_init()` and `app_
 * Advertises a version-1 14-byte manufacturer payload compatible with the
   companion Flutter decoder, including AHT20 and LSM6DS3 temperature and
   validity markers.
-* Reports detected sensor/LCD initialization failures over the framed VCOM
+* Reports detected sensor initialization failures over the framed VCOM
   stream and uses invalid-value markers instead of fabricated measurements.
 
 ## Testing the Sensor Beacon

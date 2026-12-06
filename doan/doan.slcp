@@ -21,6 +21,7 @@ source:
 - {path: aht20.c}
 - {path: lsm6ds3.c}
 - {path: spi.c}
+- {path: uart_protocol.c}
 - {path: main.c}
 - {path: app.c}
 tag: ['hardware:rf:band:2400']
@@ -31,6 +32,7 @@ include:
   - {path: app.h}
   - {path: lsm6ds3.h}
   - {path: spi.h}
+  - {path: uart_protocol.h}
 sdk: {id: simplicity_sdk, version: 2024.6.2}
 toolchain_settings: []
 component:
@@ -50,10 +52,8 @@ component:
 - {id: bt_post_build}
 - {id: clock_manager}
 - {id: device_init}
-- {id: dmd_memlcd}
 - {id: gatt_configuration}
 - {id: gatt_service_device_information}
-- {id: glib}
 - instance: [inst]
   id: i2cspm
 - {id: in_place_ota_dfu}
