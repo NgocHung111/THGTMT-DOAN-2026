@@ -16,13 +16,13 @@ Use 3.3 V and a common ground. The project configures AHT20 I2C on PB01 (SDA)
 and PB00 (SCL), at 100 kHz. The AHT20 uses 7-bit address `0x38`.
 
 The active project configuration maps the LSM6DS3 SPI bus to USART2 in mode 3:
-PC00 (MOSI/TX), PC01 (MISO/RX), PD00 (SCLK), and PD01 (CS, active low,
+PC00 (MOSI/TX), PC01 (MISO/RX), PC02 (SCLK), and PD02 (CS, active low,
 software controlled). The BRD4180B memory LCD uses PC00 (MOSI/TX), PC02
-(SCLK), PC03 (CS), and PA00 (EXTCOMIN). The LCD and LSM6DS3 therefore share
-USART2 and MOSI; the application restores the sensor SPI mode/routing after
-each LCD update. Verify these configured pins against the actual sensor wiring
-before programming a board. Both sensors use 3.3 V and share ground. The AHT20
-CRC-8 is checked on every completed sample.
+(SCLK), PC03 (CS), and PA00 (EXTCOMIN). The LCD and LSM6DS3 share USART2,
+MOSI, and SCLK, but use separate chip-select pins. The application restores
+the sensor SPI mode/routing after each LCD update. Verify these configured pins
+against the actual sensor wiring before programming a board. Both sensors use
+3.3 V and share ground. The AHT20 CRC-8 is checked on every completed sample.
 
 The project manifest currently targets Simplicity SDK 2024.6.2. Open the
 project's `.slcp` file in Simplicity Studio and regenerate the project after

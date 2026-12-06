@@ -542,10 +542,13 @@ static sl_status_t handle_uart_command(char *body)
 SL_WEAK void app_init(void)
 {
   uint32_t now;
+  uint8_t lsm6ds3_who_am_i;
+  lsm6ds3_init_result_t lsm6ds3_init_result;
 
   uart_protocol_init();
   aht20_ready = aht20_init();
-  lsm6ds3_ready = lsm6ds3_init();
+  lsm6ds3_init_result = lsm6ds3_init(&lsm6ds3_who_am_i);
+  lsm6ds3_ready = (lsm6ds3_init_result == LSM6DS3_INIT_OK);
   lcd_initialized = lcd_app_init();
 
   if (!aht20_ready) {
@@ -553,6 +556,18 @@ SL_WEAK void app_init(void)
   }
   if (!lsm6ds3_ready) {
     send_frame("ERR,LSM6DS3");
+    if (lsm6ds3_init_result == LSM6DS3_INIT_SPI_READ_ERROR) {
+      send_frame("DBG,LSM6DS3,SPI_READ");
+    } else if (lsm6ds3_init_result == LSM6DS3_INIT_ID_MISMATCH) {
+      char diagnostic[32];
+      (void)snprintf(diagnostic,
+                     sizeof(diagnostic),
+                     "DBG,LSM6DS3,WHO,%02X",
+                     (unsigned int)lsm6ds3_who_am_i);
+      send_frame(diagnostic);
+    } else {
+      send_frame("DBG,LSM6DS3,CONFIG");
+    }
   }
   if (!lcd_initialized) {
     lcd_error = true;

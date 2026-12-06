@@ -49,12 +49,12 @@
 #define SL_MEMLCD_SPI_TX_PIN                     0
 #endif
 
-// USART2 CLK on PD00
+// USART2 CLK on PC02
 #ifndef SL_MEMLCD_SPI_CLK_PORT                  
-#define SL_MEMLCD_SPI_CLK_PORT                   gpioPortD
+#define SL_MEMLCD_SPI_CLK_PORT                   gpioPortC
 #endif
 #ifndef SL_MEMLCD_SPI_CLK_PIN                   
-#define SL_MEMLCD_SPI_CLK_PIN                    0
+#define SL_MEMLCD_SPI_CLK_PIN                    2
 #endif
 // [USART_SL_MEMLCD_SPI]$
 

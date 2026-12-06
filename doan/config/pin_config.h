@@ -101,20 +101,20 @@
 // [USART1]$
 
 // $[USART2]
-// USART2 CLK on PD00
+// USART2 CLK on PC02
 #ifndef USART2_CLK_PORT                         
-#define USART2_CLK_PORT                          gpioPortD
+#define USART2_CLK_PORT                          gpioPortC
 #endif
 #ifndef USART2_CLK_PIN                          
-#define USART2_CLK_PIN                           0
+#define USART2_CLK_PIN                           2
 #endif
 
-// USART2 CS on PD01
+// USART2 CS on PD02
 #ifndef USART2_CS_PORT                          
 #define USART2_CS_PORT                           gpioPortD
 #endif
 #ifndef USART2_CS_PIN                           
-#define USART2_CS_PIN                            1
+#define USART2_CS_PIN                            2
 #endif
 
 // USART2 RX on PC01

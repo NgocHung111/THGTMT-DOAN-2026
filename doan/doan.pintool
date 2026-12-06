@@ -31,8 +31,8 @@
     <property object="PORTIO" propertyId="portio.usart2.enable.cs" value="Enabled"/>
     <property object="PORTIO" propertyId="portio.usart2.enable.rx" value="Enabled"/>
     <property object="PORTIO" propertyId="portio.usart2.enable.tx" value="Enabled"/>
-    <property object="PORTIO" propertyId="portio.usart2.location.clk" value="48"/>
-    <property object="PORTIO" propertyId="portio.usart2.location.cs" value="49"/>
+    <property object="PORTIO" propertyId="portio.usart2.location.clk" value="34"/>
+    <property object="PORTIO" propertyId="portio.usart2.location.cs" value="50"/>
     <property object="PORTIO" propertyId="portio.usart2.location.rx" value="33"/>
     <property object="PTI" propertyId="ABModule.selectedRequirement" value="pti%T%SL_RAIL_UTIL_PTI%T%sl_rail_util_pti_config.h"/>
     <property object="PTI" propertyId="ABPeripheral.included" value="true"/>
