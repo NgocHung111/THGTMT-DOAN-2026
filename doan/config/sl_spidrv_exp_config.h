@@ -38,7 +38,7 @@
 
 // <o SL_SPIDRV_EXP_BITRATE> SPI bitrate
 // <i> Default: 500000
-#define SL_SPIDRV_EXP_BITRATE           500000
+#define SL_SPIDRV_EXP_BITRATE           1000000
 
 // <o SL_SPIDRV_EXP_FRAME_LENGTH> SPI frame length <4-16>
 // <i> Default: 8
@@ -108,12 +108,12 @@
 #define SL_SPIDRV_EXP_CLK_PIN                    2
 #endif
 
-// USART2 CS on PD02
+// USART2 CS on PC03
 #ifndef SL_SPIDRV_EXP_CS_PORT                   
-#define SL_SPIDRV_EXP_CS_PORT                    gpioPortD
+#define SL_SPIDRV_EXP_CS_PORT                    gpioPortC
 #endif
 #ifndef SL_SPIDRV_EXP_CS_PIN                    
-#define SL_SPIDRV_EXP_CS_PIN                     2
+#define SL_SPIDRV_EXP_CS_PIN                     3
 #endif
 // [USART_SL_SPIDRV_EXP]$
 // <<< sl:end pin_tool >>>

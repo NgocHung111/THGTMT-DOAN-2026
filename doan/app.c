@@ -18,9 +18,11 @@
 #include "app_assert.h"
 #include "app.h"
 #include "aht20.h"
+#include "app_lcd.h"
 #include "lsm6ds3.h"
 #include "sl_bluetooth.h"
 #include "sl_sleeptimer.h"
+#include "spi.h"
 #include "uart_protocol.h"
 
 #define APP_SAMPLE_PERIOD_DEFAULT_MS 1000U
@@ -30,6 +32,8 @@
 #define APP_ADV_INTERVAL_MIN_MS      20U
 #define APP_ADV_INTERVAL_MAX_MS      10000U
 #define APP_HEARTBEAT_PERIOD_MS      1000U
+#define APP_IMU_SAMPLE_PERIOD_MS     250U
+#define APP_LCD_REFRESH_PERIOD_MS    250U
 #define APP_FILTER_WINDOW            3U
 #define APP_DEVICE_ID                1U
 #define APP_TXCAL_DBM                (-59)
@@ -46,6 +50,8 @@ static bool bluetooth_connected;
 static bool aht20_ready;
 static bool lsm6ds3_ready;
 static bool aht20_measurement_pending;
+static bool app_lcd_ready;
+static bool lsm6ds3_sample_valid;
 static bool temperature_valid;
 static bool humidity_valid;
 static bool lsm6ds3_temperature_valid;
@@ -53,6 +59,7 @@ static bool uart_error;
 static int16_t temperature_centi_c = (int16_t)SENSOR_INVALID_TEMP;
 static uint16_t humidity_centi_percent = SENSOR_INVALID_HUMIDITY;
 static int16_t lsm6ds3_temperature_centi_c = (int16_t)SENSOR_INVALID_TEMP;
+static lsm6ds3_sample_t lsm6ds3_latest_sample = { 0 };
 static uint16_t data_sequence;
 static uint32_t sample_period_ms = APP_SAMPLE_PERIOD_DEFAULT_MS;
 static uint16_t advertising_interval_ms = APP_ADV_INTERVAL_DEFAULT_MS;
@@ -60,6 +67,7 @@ static uint8_t filter_mode;
 static uint32_t last_aht20_tick;
 static uint32_t last_imu_tick;
 static uint32_t last_heartbeat_tick;
+static uint32_t last_lcd_tick;
 static uint32_t aht20_ready_tick;
 static uint8_t aht20_busy_retries;
 static int32_t temperature_history[APP_FILTER_WINDOW];
@@ -309,10 +317,11 @@ static void send_data_frame(void)
 
 static void sample_imu(void)
 {
-  lsm6ds3_sample_t sample;
+  lsm6ds3_sample_t sample = { 0 };
   int32_t temperature;
 
   lsm6ds3_temperature_valid = false;
+  lsm6ds3_sample_valid = false;
   lsm6ds3_temperature_centi_c = (int16_t)SENSOR_INVALID_TEMP;
   if (!lsm6ds3_ready || !lsm6ds3_read(&sample)) {
     return;
@@ -330,6 +339,8 @@ static void sample_imu(void)
                               &lsm_temperature_history_next);
   lsm6ds3_temperature_centi_c = (int16_t)temperature;
   lsm6ds3_temperature_valid = true;
+  lsm6ds3_latest_sample = sample;
+  lsm6ds3_sample_valid = true;
 }
 
 static void start_aht20_sample(uint32_t now)
@@ -481,7 +492,8 @@ static sl_status_t handle_uart_command(char *body)
     sample_period_ms = value;
     now = sl_sleeptimer_get_tick_count();
     last_aht20_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
-    last_imu_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
+    last_imu_tick = now - sl_sleeptimer_ms_to_tick(
+      APP_IMU_SAMPLE_PERIOD_MS);
   } else if (strcmp(first_separator + 1, "FILTER") == 0) {
     if (value > 2U) {
       send_frame("NAK,ARG");
@@ -515,6 +527,12 @@ SL_WEAK void app_init(void)
   lsm6ds3_init_result_t lsm6ds3_init_result;
 
   uart_protocol_init();
+  spi_init();
+  app_lcd_ready = app_lcd_init();
+  if (!app_lcd_ready) {
+    send_frame("ERR,LCD");
+  }
+
   aht20_ready = aht20_init();
   lsm6ds3_init_result = lsm6ds3_init(&lsm6ds3_who_am_i);
   lsm6ds3_ready = (lsm6ds3_init_result == LSM6DS3_INIT_OK);
@@ -540,7 +558,10 @@ SL_WEAK void app_init(void)
 
   now = sl_sleeptimer_get_tick_count();
   last_aht20_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
-  last_imu_tick = now - sl_sleeptimer_ms_to_tick(sample_period_ms);
+  last_imu_tick = now - sl_sleeptimer_ms_to_tick(
+    APP_IMU_SAMPLE_PERIOD_MS);
+  last_lcd_tick = now - sl_sleeptimer_ms_to_tick(
+    APP_LCD_REFRESH_PERIOD_MS);
   last_heartbeat_tick = now - sl_sleeptimer_ms_to_tick(
     APP_HEARTBEAT_PERIOD_MS);
 }
@@ -557,7 +578,7 @@ SL_WEAK void app_process_action(void)
 
   now = sl_sleeptimer_get_tick_count();
   if ((uint32_t)(now - last_imu_tick)
-      >= sl_sleeptimer_ms_to_tick(sample_period_ms)) {
+      >= sl_sleeptimer_ms_to_tick(APP_IMU_SAMPLE_PERIOD_MS)) {
     last_imu_tick = now;
     sample_imu();
   }
@@ -576,6 +597,20 @@ SL_WEAK void app_process_action(void)
   if (aht20_measurement_pending
       && ((int32_t)(now - aht20_ready_tick) >= 0)) {
     finish_sensor_sample();
+  }
+
+  if (app_lcd_ready
+      && ((uint32_t)(now - last_lcd_tick)
+          >= sl_sleeptimer_ms_to_tick(APP_LCD_REFRESH_PERIOD_MS))) {
+    last_lcd_tick = now;
+    if (!app_lcd_render(temperature_valid,
+                        temperature_centi_c,
+                        humidity_centi_percent,
+                        lsm6ds3_sample_valid,
+                        &lsm6ds3_latest_sample)) {
+      app_lcd_ready = false;
+      send_frame("ERR,LCD_UPDATE");
+    }
   }
 
   if ((uint32_t)(now - last_heartbeat_tick)

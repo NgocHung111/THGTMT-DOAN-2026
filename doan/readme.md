@@ -1,9 +1,10 @@
 # EFR32MG21 AHT20 + LSM6DS3 Sensor Monitor
 
 This project is based on the Silicon Labs Bluetooth SoC-Empty template. It
-reads AHT20 temperature/humidity over I2C and LSM6DS3 temperature/IMU data over
-SPI, sends checksummed measurement/configuration frames over VCOM, and
-advertises as `TH-1`.
+reads AHT20 temperature/humidity over I2C and all LSM6DS3 temperature,
+accelerometer, and gyroscope axes over SPI. It displays the measurements on
+the SHARP Memory LCD, sends checksummed measurement/configuration frames over
+VCOM, and advertises as `TH-1`.
 
 > Note: this example expects a specific Gecko Bootloader to be present on your device. For details see the Troubleshooting section.
 
@@ -14,13 +15,17 @@ advertises as `TH-1`.
 Use 3.3 V and a common ground. The project configures AHT20 I2C on PB01 (SDA)
 and PB00 (SCL), at 100 kHz. The AHT20 uses 7-bit address `0x38`.
 
-The active project configuration maps the LSM6DS3 SPI bus to USART2 in mode 3:
-PC00 (MOSI/TX), PC01 (MISO/RX), PC02 (SCLK), and PD02 (CS, active low,
-software controlled). The WSTK memory LCD is disabled so USART2, PC00, PC01,
-and PC02 remain dedicated to LSM6DS3 in SPI mode 3 without bus contention.
-Verify these configured pins against the actual sensor wiring before
-programming a board. Both sensors use 3.3 V and share ground. The AHT20 CRC-8
-is checked on every completed sample.
+USART2 is shared by the LSM6DS3 and the SHARP Memory LCD. PC00 is MOSI/TX,
+PC01 is MISO/RX for the sensor only, PC02 is SCLK, PC03 is the LCD active-high
+SCS, and PD02 is the sensor active-low CS. The firmware switches USART2
+between SPI Mode 3 for the LSM6DS3 and Mode 0 for the LCD using synchronous
+polling transfers at 1 MHz; chip selects are GPIO-controlled. PA00 supplies LCD
+EXTCOMIN and PD04 enables the display. GPIO control for the board VCOM enable
+is disabled; USART0 remains configured on PA05/PA06. Since the board circuitry
+may share the VCOM enable net with PD04, verify VCOM logging on the BRD4001A
+after flashing. The AHT20 wiring remains PB01 SDA and PB00 SCL. Both sensors
+use 3.3 V and share ground. The AHT20 CRC-8 is checked on every completed
+sample.
 
 The project manifest currently targets Simplicity SDK 2024.6.2. Open the
 project's `.slcp` file in Simplicity Studio and regenerate the project after
@@ -60,11 +65,15 @@ Additional application logic has to be implemented in the `app_init()` and `app_
 
 ## Sensor Beacon Features
 
-* Samples both sensors at a configurable default period of 1000 ms.
+* Samples the AHT20 at a configurable default period of 1000 ms, and the
+  LSM6DS3 and display at 250 ms intervals.
+* Displays AHT20 temperature/humidity and all three LSM6DS3 accelerometer and
+  gyroscope axes, plus LSM6DS3 temperature, on the 128x128 Memory LCD.
 * Supports `none`, 3-sample moving-average, and 3-sample median filtering.
-* Sends `$DATA,dev,seq,t1,h1,t2,nan,period_ms` frames over VCOM. Frames use
-  `$BODY*CS\n`, where `CS` is the two-digit XOR of the body bytes. `nan` marks
-  missing sensor data; LSM6DS3 humidity is not measured.
+* Sends `$DATA,dev,seq,t1,h1,t2,nan,period_ms` frames over VCOM and preserves
+  the existing BLE advertising payload. Frames use `$BODY*CS\n`, where `CS`
+  is the two-digit XOR of the body bytes. `nan` marks missing sensor data;
+  LSM6DS3 humidity is not measured.
 * Accepts `$GET` and `$SET,PERIOD,value`, `$SET,FILTER,value`, and
   `$SET,ADVINT,value`; valid settings receive ACK plus CFG replies. Period is
   1000–3600000 ms, filter is 0–2, and BLE advertising interval is

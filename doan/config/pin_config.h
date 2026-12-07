@@ -109,12 +109,12 @@
 #define USART2_CLK_PIN                           2
 #endif
 
-// USART2 CS on PD02
+// USART2 CS on PC03
 #ifndef USART2_CS_PORT                          
-#define USART2_CS_PORT                           gpioPortD
+#define USART2_CS_PORT                           gpioPortC
 #endif
 #ifndef USART2_CS_PIN                           
-#define USART2_CS_PIN                            2
+#define USART2_CS_PIN                            3
 #endif
 
 // USART2 RX on PC01
